@@ -173,6 +173,13 @@ Oceans placed its sea resources and HiD's strategic resources ran without errors
 script has not been exercised yet. Version 6 was seen working in game (the turn-82 save got past the
 crash point).
 
+## Published copy and the local add-on
+
+The published `.modinfo` has no `UI/overrides` components, so the mod works as downloaded. Items 11
+and 12's imports are an optional add-on: `UI/overrides/README.md` says which files to copy and
+`tools/enable_overrides.py` adds the components. A PC that uses the add-on has a `.modinfo` that
+differs from the published one in exactly those lines.
+
 ## Removing it
 
 Disable it in Additional Content, or delete this folder. Saves made with it enabled need it.

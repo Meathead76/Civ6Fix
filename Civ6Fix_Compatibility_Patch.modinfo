@@ -61,28 +61,12 @@
       <Properties><LoadOrder>16009</LoadOrder></Properties>
       <File>SQL/02_BeforeHarmony.sql</File>
     </UpdateDatabase>
-    <!-- Concise UI imports its own city/production panel scripts at LoadOrder 12-13; Harmony in Diversity's panels
-         include those names but use Harmony's own layouts. These put back the scripts Harmony's layouts were built for. -->
-    <ImportFiles id="Civ6Fix_UI_ProductionPanel" criteria="Civ6Fix_ConciseUI_And_Harmony">
-      <Properties><LoadOrder>16</LoadOrder></Properties>
-      <File>UI/overrides/firaxis/ProductionPanel.lua</File>
-      <File>UI/overrides/firaxis/CityPanel_Expansion1.lua</File>
-    </ImportFiles>
-    <ImportFiles id="Civ6Fix_UI_CityPanel" criteria="Civ6Fix_ConciseUI_Harmony_And_SukUI">
-      <Properties><LoadOrder>16</LoadOrder></Properties>
-      <File>UI/overrides/sukritact/CityPanel.lua</File>
-    </ImportFiles>
     <!-- YnAMP leaves its own ResourceBuilder.CanHaveResource in place after map generation, where it fails.
-         The script puts the game's back (early, before other gameplay scripts); the import makes Sukritact's
-         Oceans use the game's function even if its script runs first. See NOTES.md item 12. -->
+         The script puts the game's back (early, before other gameplay scripts). See NOTES.md item 12. -->
     <AddGameplayScripts id="Civ6Fix_Script_ResourceBuilder" criteria="Civ6Fix_YnAMP">
       <Properties><LoadOrder>-1000</LoadOrder></Properties>
       <File>Scripts/Civ6Fix_ResourceBuilder.lua</File>
     </AddGameplayScripts>
-    <ImportFiles id="Civ6Fix_Lua_SukOceans" criteria="Civ6Fix_YnAMP_And_SukOceans">
-      <Properties><LoadOrder>16</LoadOrder></Properties>
-      <File>UI/overrides/sukritact/Suk_ResourceGenerator.lua</File>
-    </ImportFiles>
     <!-- Sukritact's Jefferson calls a favor function this game version lacks. See NOTES.md item 13. -->
     <UpdateDatabase id="Civ6Fix_Jefferson" criteria="Civ6Fix_SukJefferson">
       <Properties><LoadOrder>200</LoadOrder></Properties>
@@ -109,10 +93,6 @@
     </UpdateDatabase>
   </InGameActions>
   <Files>
-    <File>UI/overrides/firaxis/ProductionPanel.lua</File>
-    <File>UI/overrides/firaxis/CityPanel_Expansion1.lua</File>
-    <File>UI/overrides/sukritact/CityPanel.lua</File>
-    <File>UI/overrides/sukritact/Suk_ResourceGenerator.lua</File>
     <File>Scripts/Civ6Fix_ResourceBuilder.lua</File>
     <File>Scripts/Civ6Fix_Jefferson.lua</File>
     <File>SQL/05_Jefferson.sql</File>
