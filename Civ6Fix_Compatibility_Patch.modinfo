@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="f51d953c-81f0-48ed-bc7e-8c00d20d429b" version="6">
+  <Properties>
+    <Name>Civ6Fix Compatibility Patch</Name>
+    <Teaser>Lets Harmony in Diversity, GoldenAge Brave New World and Sukritact's Preserves-- load together.</Teaser>
+    <Description>Repairs the database clashes between Harmony in Diversity v2.2, GoldenAge Brave New World and Sukritact's Preserves-- and around Harmony in Diversity's Military game mode, then removes any leftover broken references, so a new game passes database validation. Each part only switches on when the mods it repairs are enabled. See NOTES.md in the mod folder for every content choice it makes.</Description>
+    <Authors>Civ6Fix</Authors>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <CompatibleVersions>1.2,2.0</CompatibleVersions>
+  </Properties>
+  <References>
+    <Mod id="521b8777-0977-4859-a5ee-3e411a732e5c" title="Harmony in Diversity" />
+    <Mod id="236af578-08bc-4278-ab57-c700ab3e1457" title="GoldenAge Brave New World" />
+    <Mod id="29fdd55f-4362-40bd-b518-25d1f9c9b1fc" title="Sukritact's Preserves--" />
+    <Mod id="5f504949-398a-4038-a838-43c3acc4dc10" title="Concise UI" />
+    <Mod id="805cc499-c534-4e0a-bdce-32fb3c53ba38" title="Sukritact's Simple UI Adjustments" />
+    <Mod id="36e88483-48fe-4545-b85f-bafc50dde315" title="Yet (not) Another Maps Pack" />
+    <Mod id="4922ba47-61e1-4b15-9281-db996b14522d" title="Sukritact's Oceans" />
+    <Mod id="906e779e-0c04-4cf9-a3c7-ded26a0a94d2" title="Sukritact's Jefferson" />
+    <Mod id="A3F42CD4-6C3E-4F5A-BC81-BE29E0C0B87C" title="Vietnam and Kublai Khan Pack" />
+  </References>
+  <ActionCriteria>
+    <!-- every ModInUse in a criteria must be enabled for it to match -->
+    <Criteria id="Civ6Fix_Preserves_And_Harmony">
+      <ModInUse>A3F42CD4-6C3E-4F5A-BC81-BE29E0C0B87C</ModInUse>
+      <ModInUse>29fdd55f-4362-40bd-b518-25d1f9c9b1fc</ModInUse>
+      <ModInUse>521b8777-0977-4859-a5ee-3e411a732e5c</ModInUse>
+    </Criteria>
+    <Criteria id="Civ6Fix_GoldenAge_And_Harmony">
+      <ModInUse>236af578-08bc-4278-ab57-c700ab3e1457</ModInUse>
+      <ModInUse>521b8777-0977-4859-a5ee-3e411a732e5c</ModInUse>
+    </Criteria>
+    <Criteria id="Civ6Fix_ConciseUI_And_Harmony">
+      <ModInUse>5f504949-398a-4038-a838-43c3acc4dc10</ModInUse>
+      <ModInUse>521b8777-0977-4859-a5ee-3e411a732e5c</ModInUse>
+    </Criteria>
+    <Criteria id="Civ6Fix_ConciseUI_Harmony_And_SukUI">
+      <ModInUse>5f504949-398a-4038-a838-43c3acc4dc10</ModInUse>
+      <ModInUse>521b8777-0977-4859-a5ee-3e411a732e5c</ModInUse>
+      <ModInUse>805cc499-c534-4e0a-bdce-32fb3c53ba38</ModInUse>
+    </Criteria>
+    <Criteria id="Civ6Fix_YnAMP">
+      <ModInUse>36e88483-48fe-4545-b85f-bafc50dde315</ModInUse>
+    </Criteria>
+    <Criteria id="Civ6Fix_YnAMP_And_SukOceans">
+      <ModInUse>36e88483-48fe-4545-b85f-bafc50dde315</ModInUse>
+      <ModInUse>4922ba47-61e1-4b15-9281-db996b14522d</ModInUse>
+    </Criteria>
+    <Criteria id="Civ6Fix_SukJefferson">
+      <ModInUse>906e779e-0c04-4cf9-a3c7-ded26a0a94d2</ModInUse>
+    </Criteria>
+  </ActionCriteria>
+  <InGameActions>
+    <!-- after the Preserves removal mod (LoadOrder 1), before everything that expects the Preserve to exist -->
+    <UpdateDatabase id="Civ6Fix_RestorePreserve" criteria="Civ6Fix_Preserves_And_Harmony">
+      <Properties><LoadOrder>2</LoadOrder></Properties>
+      <File>SQL/01_RestorePreserve.sql</File>
+    </UpdateDatabase>
+    <!-- after GoldenAge's main components (7000-10002), just before Harmony in Diversity's DL_Balance (16010) -->
+    <UpdateDatabase id="Civ6Fix_BeforeHarmony" criteria="Civ6Fix_GoldenAge_And_Harmony">
+      <Properties><LoadOrder>16009</LoadOrder></Properties>
+      <File>SQL/02_BeforeHarmony.sql</File>
+    </UpdateDatabase>
+    <!-- Concise UI imports its own city/production panel scripts at LoadOrder 12-13; Harmony in Diversity's panels
+         include those names but use Harmony's own layouts. These put back the scripts Harmony's layouts were built for. -->
+    <ImportFiles id="Civ6Fix_UI_ProductionPanel" criteria="Civ6Fix_ConciseUI_And_Harmony">
+      <Properties><LoadOrder>16</LoadOrder></Properties>
+      <File>UI/overrides/firaxis/ProductionPanel.lua</File>
+      <File>UI/overrides/firaxis/CityPanel_Expansion1.lua</File>
+    </ImportFiles>
+    <ImportFiles id="Civ6Fix_UI_CityPanel" criteria="Civ6Fix_ConciseUI_Harmony_And_SukUI">
+      <Properties><LoadOrder>16</LoadOrder></Properties>
+      <File>UI/overrides/sukritact/CityPanel.lua</File>
+    </ImportFiles>
+    <!-- YnAMP leaves its own ResourceBuilder.CanHaveResource in place after map generation, where it fails.
+         The script puts the game's back (early, before other gameplay scripts); the import makes Sukritact's
+         Oceans use the game's function even if its script runs first. See NOTES.md item 12. -->
+    <AddGameplayScripts id="Civ6Fix_Script_ResourceBuilder" criteria="Civ6Fix_YnAMP">
+      <Properties><LoadOrder>-1000</LoadOrder></Properties>
+      <File>Scripts/Civ6Fix_ResourceBuilder.lua</File>
+    </AddGameplayScripts>
+    <ImportFiles id="Civ6Fix_Lua_SukOceans" criteria="Civ6Fix_YnAMP_And_SukOceans">
+      <Properties><LoadOrder>16</LoadOrder></Properties>
+      <File>UI/overrides/sukritact/Suk_ResourceGenerator.lua</File>
+    </ImportFiles>
+    <!-- Sukritact's Jefferson calls a favor function this game version lacks. See NOTES.md item 13. -->
+    <UpdateDatabase id="Civ6Fix_Jefferson" criteria="Civ6Fix_SukJefferson">
+      <Properties><LoadOrder>200</LoadOrder></Properties>
+      <File>SQL/05_Jefferson.sql</File>
+    </UpdateDatabase>
+    <AddGameplayScripts id="Civ6Fix_Script_Jefferson" criteria="Civ6Fix_SukJefferson">
+      <Properties><LoadOrder>200</LoadOrder></Properties>
+      <File>Scripts/Civ6Fix_Jefferson.lua</File>
+    </AddGameplayScripts>
+    <!-- around Harmony in Diversity's Military game mode units (BSK_gameplay, LoadOrder 28102); both files do nothing when the mode is off -->
+    <UpdateDatabase id="Civ6Fix_BeforeMilitaryMode">
+      <Properties><LoadOrder>28101</LoadOrder></Properties>
+      <File>SQL/03_BeforeMilitaryMode.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="Civ6Fix_AfterMilitaryMode">
+      <Properties><LoadOrder>28103</LoadOrder></Properties>
+      <File>SQL/04_AfterMilitaryMode.sql</File>
+    </UpdateDatabase>
+    <!-- after everything; Harmony in Diversity's highest LoadOrder is 10000000. One component so the two files run in this order. -->
+    <UpdateDatabase id="Civ6Fix_Final">
+      <Properties><LoadOrder>20000000</LoadOrder></Properties>
+      <File>SQL/99_Final.sql</File>
+      <File>SQL/98_Sweep.sql</File>
+    </UpdateDatabase>
+  </InGameActions>
+  <Files>
+    <File>UI/overrides/firaxis/ProductionPanel.lua</File>
+    <File>UI/overrides/firaxis/CityPanel_Expansion1.lua</File>
+    <File>UI/overrides/sukritact/CityPanel.lua</File>
+    <File>UI/overrides/sukritact/Suk_ResourceGenerator.lua</File>
+    <File>Scripts/Civ6Fix_ResourceBuilder.lua</File>
+    <File>Scripts/Civ6Fix_Jefferson.lua</File>
+    <File>SQL/05_Jefferson.sql</File>
+    <File>SQL/01_RestorePreserve.sql</File>
+    <File>SQL/02_BeforeHarmony.sql</File>
+    <File>SQL/03_BeforeMilitaryMode.sql</File>
+    <File>SQL/04_AfterMilitaryMode.sql</File>
+    <File>SQL/98_Sweep.sql</File>
+    <File>SQL/99_Final.sql</File>
+  </Files>
+</Mod>
