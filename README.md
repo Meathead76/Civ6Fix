@@ -13,23 +13,22 @@ minutes. These steps are for Windows; notes for Linux, Steam Deck and Mac follow
 
 **1. Download the patch**
 
-- At the top of this page, click the green **Code** button, then **Download ZIP**.
-- Your browser saves a file called `Civ6Fix-main.zip`, normally in your **Downloads** folder.
+- Click this link: **[Download Civ6Fix_Compatibility_Patch.zip](https://github.com/Meathead76/Civ6Fix/releases/latest/download/Civ6Fix_Compatibility_Patch.zip)**
+- Your browser saves `Civ6Fix_Compatibility_Patch.zip`, normally in your **Downloads** folder.
+
+(Do not use the green "Code > Download ZIP" button for installing. That ZIP has a different folder
+name and needs renaming.)
 
 **2. Unpack it**
 
 - Open **File Explorer** (the yellow folder icon on the taskbar) and click **Downloads** on the left.
-- Right-click `Civ6Fix-main.zip` and choose **Extract All...**, then click **Extract**.
-- A new folder called `Civ6Fix-main` appears. Open it. If you see another folder called
-  `Civ6Fix-main` inside, open that one too. You are in the right place when you can see a file
-  named `Civ6Fix_Compatibility_Patch` (it may show as `.modinfo`) next to folders named `SQL`
-  and `Scripts`.
-- Go back up one level so you are looking at the folder that *contains* those files. That folder
-  is the patch. Right-click it, choose **Rename**, and name it `Civ6Fix_Compatibility_Patch`.
+- Right-click `Civ6Fix_Compatibility_Patch.zip`, choose **Extract All...**, then click **Extract**.
+- You now have a normal folder called `Civ6Fix_Compatibility_Patch`. That folder is the mod.
+  Nothing needs renaming.
 
-**3. Put it in the game's Mods folder**
+**3. Move that folder into the game's Mods folder**
 
-- Right-click the `Civ6Fix_Compatibility_Patch` folder and choose **Cut**.
+- Right-click the `Civ6Fix_Compatibility_Patch` folder (the folder, not the .zip) and choose **Cut**.
 - Click in the address bar at the top of File Explorer (the box that shows where you are), paste
   this line exactly, and press Enter:
 
@@ -41,6 +40,18 @@ minutes. These steps are for Windows; notes for Linux, Steam Deck and Mac follow
 - Open the folder called **Mods**. If there is no Mods folder, right-click an empty area, choose
   **New > Folder** and name it `Mods`, then open it.
 - Right-click an empty area and choose **Paste**.
+
+When you are done it looks like this:
+
+    Documents
+      My Games
+        Sid Meier's Civilization VI
+          Mods
+            Civ6Fix_Compatibility_Patch      <- the folder you moved
+              Civ6Fix_Compatibility_Patch.modinfo
+              SQL
+              Scripts
+              ...
 
 **4. Switch it on in the game**
 
@@ -62,7 +73,7 @@ starts.
 **To remove it:** untick it under Additional Content, or delete the
 `Civ6Fix_Compatibility_Patch` folder from the Mods folder.
 
-**To update it:** download the ZIP again, delete the old `Civ6Fix_Compatibility_Patch` folder
+**To update it:** download the ZIP again from the same link, delete the old `Civ6Fix_Compatibility_Patch` folder
 from the Mods folder, put the new one in its place the same way, and fully restart the game.
 
 **Other systems**
@@ -82,9 +93,10 @@ from the Mods folder, put the new one in its place the same way, and fully resta
 ### If something goes wrong
 
 - **The patch is not in the Mods list.** The folder is one level too deep or in the wrong place.
-  Inside `Mods` there must be the folder `Civ6Fix_Compatibility_Patch`, and directly inside that
-  the file `Civ6Fix_Compatibility_Patch.modinfo`. If there is a second folder in between, move the
-  inner one up. Then restart the game.
+  Compare your folders with the picture in step 3: inside `Mods` there must be the folder
+  `Civ6Fix_Compatibility_Patch`, and directly inside that the file
+  `Civ6Fix_Compatibility_Patch.modinfo`. If there is a second folder in between, move the inner one
+  up. Then restart the game.
 - **Starting a game still returns to the main menu.** Check the patch is ticked and that you fully
   restarted the game after ticking it. If it still happens, your mod list has a clash this patch
   does not know about. Open an issue on this page (the **Issues** tab) and attach the three log
