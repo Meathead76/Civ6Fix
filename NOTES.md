@@ -180,6 +180,13 @@ and 12's imports are an optional add-on: `UI/overrides/README.md` says which fil
 `tools/enable_overrides.py` adds the components. A PC that uses the add-on has a `.modinfo` that
 differs from the published one in exactly those lines.
 
+## Releasing a new version
+
+The README's download link points at the latest GitHub release. Each new version needs a new
+release with a ZIP named `Civ6Fix_Compatibility_Patch.zip`, built from the tracked files with no
+top-level folder inside (`git archive --format=zip -o Civ6Fix_Compatibility_Patch.zip HEAD`), so
+that Windows "Extract All" produces one correctly named folder.
+
 ## Removing it
 
 Disable it in Additional Content, or delete this folder. Saves made with it enabled need it.

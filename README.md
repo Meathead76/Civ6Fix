@@ -1,5 +1,7 @@
 # Civ6Fix Compatibility Patch
 
+**[Download the latest version (ZIP)](https://github.com/Meathead76/Civ6Fix/releases/latest/download/Civ6Fix_Compatibility_Patch.zip)** · [install steps](#install-step-by-step-no-experience-needed)
+
 A Civilization VI mod that lets one large mod list (about 105 mods and DLC) load and play together.
 It contains only small repairs: database rows, two short scripts and a final clean-up pass. It
 does not include any file from the game or from another mod, and it works as downloaded.
@@ -25,6 +27,8 @@ name and needs renaming.)
 - Right-click `Civ6Fix_Compatibility_Patch.zip`, choose **Extract All...**, then click **Extract**.
 - You now have a normal folder called `Civ6Fix_Compatibility_Patch`. That folder is the mod.
   Nothing needs renaming.
+- Using 7-Zip or another tool instead? Choose "Extract to Civ6Fix_Compatibility_Patch\", not
+  "Extract here".
 
 **3. Move that folder into the game's Mods folder**
 
@@ -87,8 +91,8 @@ from the Mods folder, put the new one in its place the same way, and fully resta
 - **Mac:** the Mods folder should be
   `~/Library/Application Support/Sid Meier's Civilization VI/Mods/`. Not tested on a Mac.
 
-**If you already use git:** `git clone` this repository into the Mods folder as
-`Civ6Fix_Compatibility_Patch`.
+**If you know what you are doing:** `git clone` this repository into the Mods folder as
+`Civ6Fix_Compatibility_Patch`, or use Code > Download ZIP and rename the `Civ6Fix-main` folder.
 
 ### If something goes wrong
 
