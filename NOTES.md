@@ -168,7 +168,10 @@ version 2 (901 files). Version 2 has not been run in the game yet.
 
 Version 5 was checked offline only: Lua syntax of the three scripts, a mock run of the Jefferson
 script (`AttachModifierByID` on a player is the call HiD's own scripts use), and
-`SQL/05_Jefferson.sql` against the game's cached database. Not yet seen working in game.
+`SQL/05_Jefferson.sql` against the game's cached database. Seen working in game the same day:
+Oceans placed its sea resources and HiD's strategic resources ran without errors. The Jefferson
+script has not been exercised yet. Version 6 was seen working in game (the turn-82 save got past the
+crash point).
 
 ## Removing it
 
